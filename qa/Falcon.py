@@ -8,6 +8,7 @@ import statistics as stats
 from concurrent.futures import ThreadPoolExecutor
 from amplify import FixstarsClient, solve, VariableGenerator, Model, Values, sum, DWaveSamplerClient
 from datetime import timedelta
+from token_utils import require_token
 
 def ImportInputJSON():
     with open('json/columns.json') as f:
@@ -115,7 +116,7 @@ def ExecuteIsing(edges, Group, parameters, QUBO):
     #QAにかける
     # Amplifyを使う
     client = FixstarsClient()
-    client.token = "AE/s4aE0el06AAGWbxbdMTGUOhLeBHqH5E8"  # Amplify AE
+    client.token = require_token("AMPLIFY_AE_TOKEN")  # Amplify AE
     client.parameters.timeout = timedelta(milliseconds= 100)  # 無料プランでは10秒まで、Qobraのannealing_timeに対応する
     #parameters.num_reads * parameters.annealing_time
     print(client.version)
@@ -142,10 +143,8 @@ def ExecuteIsing(edges, Group, parameters, QUBO):
 
 def ExecuteQA(edges, Group, parameters, QUBO):
     #QAにかける
-    # Amplifyを使う
-    #client = FixstarsClient()
     client = DWaveSamplerClient()
-    client.token = "DWAVE/n3Xnj1dtQRaksF34XtMmGjsHB40mF9qx"  # D-wave
+    client.token = require_token("DWAVE_TOKEN") # D-wave
     client.solver = "Advantage_system4" #Advantage_system4.1→論文と同じsolver, Advantage_system6.4も使える→実行時間が結構早くなる
     #print(client.properties["parameters"])
     #client.parameters.timeout = timedelta(milliseconds= 1)  # 無料プランでは10秒まで、Qobraのannealing_timeに対応する

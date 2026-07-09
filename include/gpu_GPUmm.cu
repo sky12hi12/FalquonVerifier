@@ -611,7 +611,7 @@ power(float *cpu_m, int n, bool fresh) {
 
   int dense_m = 1;
   bool used_sparse = false;
-  while(fresh && staySparse(n, nnz)) {
+  /*while(fresh && staySparse(n, nnz)) {
     if (nnz == prev_nnz) {
       cout << "[INFO] Sparse matrix reached a fixed point. Exiting loop." << endl;
       break;
@@ -623,7 +623,7 @@ power(float *cpu_m, int n, bool fresh) {
     regulate(gpu_csr_val, nnz, cpu_m);
     dense_m*= 2;
     used_sparse = true;
-  }
+  }*/
 
   if (used_sparse) {
     sparse2dense(handle_s, descr,

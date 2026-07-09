@@ -70,7 +70,7 @@ if [ "$#"  == "4" ]; then
   time java $EA $MONO -Djava.library.path=$SCRIPT_DIR/include/ -jar \
     target/CobraVerifier-0.0.1-QA-jar-with-dependencies.jar "$1" "$2" "$CONFIG_PATH" "$4"|| fail "FAIL: java benchmark"
 
-  python3 qa/SQAVerifierOneshot.py
+  python3 qa/Falcon.py
 fi
 
 if [ "$#"  == "5" ]; then
